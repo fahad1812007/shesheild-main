@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "466898686331",
+    "project_id": "shesheild-695cb",
+    "storage_bucket": "shesheild-695cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466898686331:android:77e07199ac8eace1a9edde",
+        "android_client_info": {
+          "package_name": "com.example.sheshield"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "466898686331-pisq2u91nth2lll84h407o9dd7ef0j13.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBaP-hWg5rCRZ8fjoDBkm0uOtO4Y5ff_kM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "466898686331-pisq2u91nth2lll84h407o9dd7ef0j13.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
