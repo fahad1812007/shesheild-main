@@ -12,8 +12,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/places_service.dart';
 import '../services/trip_service.dart';
+<<<<<<< HEAD
 import '../services/safety_journey_analyzer.dart'; // 🆕
 import 'trip_summary_screen.dart'; // 🆕
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 
 class SafetyMapScreen extends StatefulWidget {
   final bool isDark;
@@ -69,7 +72,10 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
   // ─── GUARDIAN TRACKING ───
   bool _isTripActive = false;
   String _tripId = "";
+<<<<<<< HEAD
   String _journeyOTP = "";
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   final List<String> _guardians = [];
 
   // ─── SMART MONITORING ───
@@ -79,12 +85,15 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
   bool _isArrivalAlertSent = false;
   bool _isEmergencyTriggered = false;
 
+<<<<<<< HEAD
   // ─── 🆕 JOURNEY INTELLIGENCE ───
   final List<Map<String, dynamic>> _locationHistory = [];
   bool _unusualStopPopupShown = false;
   bool _offRoutePopupShown = false;
   Timer? _stopResponseTimer;
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   // ─── EMERGENCY CONTACTS ───
   List<Map<String, dynamic>> _emergencyContacts = [];
 
@@ -93,6 +102,7 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
 
   // ─── FALLBACK PLACES ───
   final List<Map<String, dynamic>> _fallbackPlaces = [
+<<<<<<< HEAD
     {
       "name": "The Coffee Bean",
       "category": "cafe",
@@ -118,10 +128,18 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
       "lat": 24.8389,
       "lng": 67.0654
     },
+=======
+    {"name": "The Coffee Bean", "category": "cafe", "lat": 24.8345, "lng": 67.0678},
+    {"name": "Espresso Lounge", "category": "cafe", "lat": 24.8456, "lng": 67.0712},
+    {"name": "Fusion Grill", "category": "restaurant", "lat": 24.8556, "lng": 67.0789},
+    {"name": "Dolmen Mall", "category": "mall", "lat": 24.8345, "lng": 67.0678},
+    {"name": "Seaview Park", "category": "park", "lat": 24.8389, "lng": 67.0654},
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   ];
 
   // ─── UNSAFE ZONES ───
   final List<Map<String, dynamic>> unsafeZones = [
+<<<<<<< HEAD
     {
       "name": "Sohrab Goth",
       "center": const LatLng(24.9463, 67.0863),
@@ -166,6 +184,20 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
   Color get borderColor => widget.isDark
       ? const Color(0xFFFF1493).withValues(alpha: 0.15)
       : const Color(0xFFFFD1DC);
+=======
+    {"name": "Sohrab Goth", "center": const LatLng(24.9463, 67.0863), "radiusKm": 1.5, "crimeRate": "High", "lighting": "Poor", "incidents": 45},
+    {"name": "Lyari", "center": const LatLng(24.8724, 66.9892), "radiusKm": 1.2, "crimeRate": "High", "lighting": "Poor", "incidents": 38},
+    {"name": "Orangi", "center": const LatLng(24.9511, 66.9634), "radiusKm": 1.5, "crimeRate": "Medium", "lighting": "Moderate", "incidents": 28},
+    {"name": "Clifton", "center": const LatLng(24.8345, 67.0678), "radiusKm": 1.3, "crimeRate": "Low", "lighting": "Excellent", "incidents": 5},
+  ];
+
+  // ─── THEME ───
+  Color get bgColor => widget.isDark ? const Color(0xFF0A0306) : const Color(0xFFFFF5F8);
+  Color get cardColor => widget.isDark ? const Color(0xFF1A0B10) : Colors.white;
+  Color get textColor => widget.isDark ? Colors.white : const Color(0xFF3D1E29);
+  Color get subTextColor => widget.isDark ? const Color(0xFF8E7077) : const Color(0xFFB76E79);
+  Color get borderColor => widget.isDark ? const Color(0xFFFF1493).withValues(alpha: 0.15) : const Color(0xFFFFD1DC);
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   Color get primaryPink => const Color(0xFFFF1493);
   Color get accentGreen => const Color(0xFF00C896);
 
@@ -346,6 +378,7 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
 
   String _detectCategory(String query) {
     String lower = query.toLowerCase();
+<<<<<<< HEAD
     if (lower.contains('restaurant') ||
         lower.contains('food') ||
         lower.contains('cafe')) return 'restaurant';
@@ -373,6 +406,27 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
     if (lower.contains('park') || lower.contains('garden')) return 'park';
     if (lower.contains('cinema') || lower.contains('movie'))
       return 'entertainment';
+=======
+    if (lower.contains('restaurant') || lower.contains('food') || lower.contains('cafe')) return 'restaurant';
+    if (lower.contains('school') || lower.contains('college')) return 'school';
+    if (lower.contains('hospital') || lower.contains('clinic')) return 'hospital';
+    if (lower.contains('mall') || lower.contains('shopping')) return 'mall';
+    if (lower.contains('park') || lower.contains('garden')) return 'park';
+    if (lower.contains('cinema') || lower.contains('movie')) return 'entertainment';
+    return 'generic';
+  }
+
+  String _getCategoryEmoji(String category) => _categoryEmojis[category] ?? '📍';
+
+  String _getCategoryFromName(String displayName) {
+    String lower = displayName.toLowerCase();
+    if (lower.contains('restaurant') || lower.contains('cafe')) return 'restaurant';
+    if (lower.contains('school') || lower.contains('college')) return 'school';
+    if (lower.contains('hospital') || lower.contains('clinic')) return 'hospital';
+    if (lower.contains('mall') || lower.contains('shopping')) return 'mall';
+    if (lower.contains('park') || lower.contains('garden')) return 'park';
+    if (lower.contains('cinema') || lower.contains('movie')) return 'entertainment';
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     return 'generic';
   }
 
@@ -387,9 +441,13 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
 
       setState(() {
         endPoint = LatLng(lat, lon);
+<<<<<<< HEAD
         destinationName = shortName.length < 3
             ? fullName.split(',').take(2).join(',').trim()
             : shortName;
+=======
+        destinationName = shortName.length < 3 ? fullName.split(',').take(2).join(',').trim() : shortName;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         destinationFullAddress = fullName;
         destinationType = emoji;
         _searchController.text = shortName;
@@ -414,17 +472,25 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
     });
 
     try {
+<<<<<<< HEAD
       const String baseUrl =
           'https://api.openrouteservice.org/v2/directions/driving-car/geojson';
+=======
+      const String baseUrl = 'https://api.openrouteservice.org/v2/directions/driving-car/geojson';
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 
       // ROUTE A: SHORTEST
       try {
         final resA = await http.post(
           Uri.parse(baseUrl),
+<<<<<<< HEAD
           headers: {
             'Authorization': _orsApiKey,
             'Content-Type': 'application/json'
           },
+=======
+          headers: {'Authorization': _orsApiKey, 'Content-Type': 'application/json'},
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           body: json.encode({
             "coordinates": [
               [startPoint.longitude, startPoint.latitude],
@@ -456,10 +522,14 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
       try {
         final resB = await http.post(
           Uri.parse(baseUrl),
+<<<<<<< HEAD
           headers: {
             'Authorization': _orsApiKey,
             'Content-Type': 'application/json'
           },
+=======
+          headers: {'Authorization': _orsApiKey, 'Content-Type': 'application/json'},
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           body: json.encode({
             "coordinates": [
               [startPoint.longitude, startPoint.latitude],
@@ -491,10 +561,14 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
       try {
         final resC = await http.post(
           Uri.parse(baseUrl),
+<<<<<<< HEAD
           headers: {
             'Authorization': _orsApiKey,
             'Content-Type': 'application/json'
           },
+=======
+          headers: {'Authorization': _orsApiKey, 'Content-Type': 'application/json'},
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           body: json.encode({
             "coordinates": [
               [startPoint.longitude, startPoint.latitude],
@@ -587,9 +661,13 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
   }
 
   List<LatLng> _parseCoordinates(List coordinatesRaw) {
+<<<<<<< HEAD
     return coordinatesRaw
         .map((c) => LatLng(c[1].toDouble(), c[0].toDouble()))
         .toList();
+=======
+    return coordinatesRaw.map((c) => LatLng(c[1].toDouble(), c[0].toDouble())).toList();
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   }
 
   String _calculateTime(double distanceKm, double speedKmh) {
@@ -617,6 +695,7 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
           dangerZones++;
           if (zone['crimeRate'] == 'High') {
             score -= 12;
+<<<<<<< HEAD
           } else if (zone['crimeRate'] == 'Medium')
             score -= 6;
           else if (zone['crimeRate'] == 'Low') score -= 2;
@@ -624,6 +703,13 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
             score -= 8;
           } else if (zone['lighting'] == 'Moderate')
             score -= 4;
+=======
+          } else if (zone['crimeRate'] == 'Medium') score -= 6;
+          else if (zone['crimeRate'] == 'Low') score -= 2;
+          if (zone['lighting'] == 'Poor') {
+            score -= 8;
+          } else if (zone['lighting'] == 'Moderate') score -= 4;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           else if (zone['lighting'] == 'Excellent') score -= 1;
           score -= ((zone['incidents'] ?? 0) as num) ~/ 20;
         }
@@ -660,9 +746,13 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
 
   String _formatAddress(String displayName) {
     List<String> parts = displayName.split(',');
+<<<<<<< HEAD
     return parts.length >= 2
         ? "${parts[0].trim()} • ${parts[1].trim()}"
         : displayName;
+=======
+    return parts.length >= 2 ? "${parts[0].trim()} • ${parts[1].trim()}" : displayName;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   }
 
   Color _getSafetyColor(int safety) {
@@ -689,28 +779,41 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
     _isArrivalAlertSent = false;
     _isEmergencyTriggered = false;
 
+<<<<<<< HEAD
     String timeStr = _selectedRoute == 0
         ? timeA
         : _selectedRoute == 1
             ? timeB
             : timeC;
+=======
+    String timeStr = _selectedRoute == 0 ? timeA : _selectedRoute == 1 ? timeB : timeC;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     _estimatedArrivalMinutes = int.tryParse(timeStr.split(' ')[0]) ?? 30;
 
     if (timeStr.contains('h')) {
       final parts = timeStr.split(' ');
       int hours = 0, minutes = 0;
       for (var part in parts) {
+<<<<<<< HEAD
         if (part.contains('h'))
           hours = int.tryParse(part.replaceAll('h', '')) ?? 0;
         if (part.contains('m'))
           minutes = int.tryParse(part.replaceAll('m', '')) ?? 0;
+=======
+        if (part.contains('h')) hours = int.tryParse(part.replaceAll('h', '')) ?? 0;
+        if (part.contains('m')) minutes = int.tryParse(part.replaceAll('m', '')) ?? 0;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       }
       _estimatedArrivalMinutes = hours * 60 + minutes;
     }
 
     _monitoringTimer?.cancel();
+<<<<<<< HEAD
     _monitoringTimer =
         Timer.periodic(const Duration(seconds: 30), (timer) async {
+=======
+    _monitoringTimer = Timer.periodic(const Duration(seconds: 30), (timer) async {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       await _checkTripStatus();
     });
 
@@ -733,6 +836,7 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
           ) /
           1000.0;
 
+<<<<<<< HEAD
       await TripService.updateLocation(
           _tripId, position.latitude, position.longitude);
 
@@ -781,6 +885,12 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
       if (distanceToDest < 0.1 && !_isArrivalAlertSent) {
         _isArrivalAlertSent = true;
         await TripService.addTimelineEvent(_tripId, 'Destination Reached');
+=======
+      await TripService.updateLocation(_tripId, position.latitude, position.longitude);
+
+      if (distanceToDest < 0.1 && !_isArrivalAlertSent) {
+        _isArrivalAlertSent = true;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         _showSnackBar("✅ You have arrived at your destination!");
         _stopMonitoring();
       }
@@ -840,8 +950,12 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('User has not reached destination within expected time!',
+<<<<<<< HEAD
                 style:
                     GoogleFonts.poppins(color: Colors.white70, fontSize: 14)),
+=======
+                style: GoogleFonts.poppins(color: Colors.white70, fontSize: 14)),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(12),
@@ -898,6 +1012,7 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
     _sendEmergencyAlert();
   }
 
+<<<<<<< HEAD
   // 🆕 UNUSUAL STOP POPUP (Phase 1)
   void _showUnusualStopPopup() {
     if (!mounted) return;
@@ -994,6 +1109,8 @@ class _SafetyMapScreenState extends State<SafetyMapScreen>
     );
   }
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   Future<void> _sendEmergencyAlert() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
@@ -1087,13 +1204,20 @@ Please check on them immediately.
     _arrivalCheckTimer = null;
   }
 
+<<<<<<< HEAD
 // ─── GUARDIAN TRACKING ───
+=======
+  // ─── GUARDIAN TRACKING ───
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   Future<void> _startTrip() async {
     if (_isTripActive) {
       _showSnackBar("Trip already in progress!");
       return;
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     if (destinationName == "Select Destination") {
       _showSnackBar("Please select a destination first!");
       return;
@@ -1104,6 +1228,7 @@ Please check on them immediately.
       _isRouteLoading = true;
     });
 
+<<<<<<< HEAD
     // 🆕 Reset journey state
     _locationHistory.clear();
     _unusualStopPopupShown = false;
@@ -1136,6 +1261,18 @@ Please check on them immediately.
 
       // ✅ Start Trip
       final result = await TripService.startTrip(
+=======
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      final routeType = _selectedRoute == 0 ? 'shortest' : _selectedRoute == 1 ? 'fastest' : 'safest';
+      final routeData = {
+        'distance': _selectedRoute == 0 ? distanceA : _selectedRoute == 1 ? distanceB : distanceC,
+        'time': _selectedRoute == 0 ? timeA : _selectedRoute == 1 ? timeB : timeC,
+        'safety': _selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC,
+      };
+
+      final tripId = await TripService.startTrip(
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         destination: destinationName,
         startLat: startPoint.latitude,
         startLng: startPoint.longitude,
@@ -1144,6 +1281,7 @@ Please check on them immediately.
         routeType: routeType,
         routeData: routeData,
         guardians: _guardians,
+<<<<<<< HEAD
         estimatedDurationMinutes: _estimatedArrivalMinutesFromSelectedRoute(),
       );
 
@@ -1153,25 +1291,41 @@ Please check on them immediately.
       setState(() {
         _tripId = tripId;
         _journeyOTP = journeyOTP;
+=======
+      );
+
+      setState(() {
+        _tripId = tripId;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         _isRouteLoading = false;
       });
 
       _startMonitoring();
+<<<<<<< HEAD
 
       // Share dialog
       _showTripShareDialog();
     } catch (e) {
       print("Start trip error: $e");
 
+=======
+      _showTripShareDialog();
+    } catch (e) {
+      print("Start trip error: $e");
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       setState(() {
         _isTripActive = false;
         _isRouteLoading = false;
       });
+<<<<<<< HEAD
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       _showSnackBar("Failed to start trip: $e");
     }
   }
 
+<<<<<<< HEAD
   // 🆕 helper: parse "X min" / "Xh Ym" time string into minutes (used for estimatedDurationMinutes)
   int _estimatedArrivalMinutesFromSelectedRoute() {
     String timeStr = _selectedRoute == 0
@@ -1194,6 +1348,8 @@ Please check on them immediately.
     return minutes;
   }
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   void _showTripShareDialog() {
     showModalBottomSheet(
       context: context,
@@ -1208,6 +1364,7 @@ Please check on them immediately.
           children: [
             Row(
               children: [
+<<<<<<< HEAD
                 Icon(Icons.share_location_rounded,
                     color: primaryPink, size: 28),
                 const SizedBox(width: 12),
@@ -1253,6 +1410,10 @@ Please check on them immediately.
                     ],
                   ),
                 ),
+=======
+                Icon(Icons.share_location_rounded, color: primaryPink, size: 28),
+                const SizedBox(width: 12),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                 Text("Share Your Trip",
                     style: GoogleFonts.spaceGrotesk(
                         fontSize: 20,
@@ -1270,20 +1431,32 @@ Please check on them immediately.
               Share.share(_generateTripMessage());
             }),
             const SizedBox(height: 10),
+<<<<<<< HEAD
             _buildShareOption(
                 Icons.sms_rounded, Colors.blue, "Share via Message", () {
+=======
+            _buildShareOption(Icons.sms_rounded, Colors.blue, "Share via Message", () {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
               Navigator.pop(context);
               Share.share(_generateTripMessage());
             }),
             const SizedBox(height: 10),
+<<<<<<< HEAD
             _buildShareOption(
                 Icons.email_rounded, Colors.red, "Share via Email", () {
+=======
+            _buildShareOption(Icons.email_rounded, Colors.red, "Share via Email", () {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
               Navigator.pop(context);
               Share.share(_generateTripMessage());
             }),
             const SizedBox(height: 10),
+<<<<<<< HEAD
             _buildShareOption(
                 Icons.link_rounded, Colors.purple, "Copy Trip Link", () {
+=======
+            _buildShareOption(Icons.link_rounded, Colors.purple, "Copy Trip Link", () {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
               Navigator.pop(context);
               Share.share(_generateTripMessage());
             }),
@@ -1294,12 +1467,19 @@ Please check on them immediately.
                 decoration: BoxDecoration(
                     color: Colors.red.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(12),
+<<<<<<< HEAD
                     border:
                         Border.all(color: Colors.red.withValues(alpha: 0.2))),
                 child: Row(
                   children: [
                     const Icon(Icons.shield_rounded,
                         color: Colors.red, size: 18),
+=======
+                    border: Border.all(color: Colors.red.withValues(alpha: 0.2))),
+                child: Row(
+                  children: [
+                    const Icon(Icons.shield_rounded, color: Colors.red, size: 18),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -1335,8 +1515,12 @@ Please check on them immediately.
     );
   }
 
+<<<<<<< HEAD
   Widget _buildShareOption(
       IconData icon, Color color, String label, VoidCallback onTap) {
+=======
+  Widget _buildShareOption(IconData icon, Color color, String label, VoidCallback onTap) {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -1360,8 +1544,12 @@ Please check on them immediately.
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         color: textColor))),
+<<<<<<< HEAD
             Icon(Icons.arrow_forward_ios_rounded,
                 color: subTextColor, size: 16),
+=======
+            Icon(Icons.arrow_forward_ios_rounded, color: subTextColor, size: 16),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           ],
         ),
       ),
@@ -1369,6 +1557,7 @@ Please check on them immediately.
   }
 
   String _generateTripMessage() {
+<<<<<<< HEAD
     String routeLabel = _selectedRoute == 0
         ? "Shortest"
         : _selectedRoute == 1
@@ -1431,10 +1620,31 @@ $_journeyOTP
 You will be able to see my LIVE location until my journey ends.
 
 ⚠ Please check on me if I'm delayed.
+=======
+    String routeLabel = _selectedRoute == 0 ? "Shortest" : _selectedRoute == 1 ? "Fastest" : "Safest ⭐";
+    double distance = _selectedRoute == 0 ? distanceA : _selectedRoute == 1 ? distanceB : distanceC;
+    String time = _selectedRoute == 0 ? timeA : _selectedRoute == 1 ? timeB : timeC;
+    int safety = _selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC;
+
+    return """
+🚗 She Shield - Live Trip Tracking
+
+📍 Destination: $destinationName
+🛤️ Route: $routeLabel
+📏 Distance: ${distance.toStringAsFixed(1)} km
+⏱️ Estimated Time: $time
+🛡️ Safety Score: $safety%
+
+🔴 Live Tracking Active
+📱 App: She Shield - Women Safety App
+
+⚠️ Please check on me if I'm delayed!
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 """;
   }
 
   Future<void> _endTrip() async {
+<<<<<<< HEAD
     final endedTripId = _tripId; // 🆕 save before it gets cleared
 
     if (_tripId.isNotEmpty) {
@@ -1451,6 +1661,12 @@ You will be able to see my LIVE location until my journey ends.
     }
     _stopMonitoring();
     _stopResponseTimer?.cancel();
+=======
+    if (_tripId.isNotEmpty) {
+      await TripService.endTrip(_tripId);
+    }
+    _stopMonitoring();
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     setState(() {
       _isTripActive = false;
       _tripId = "";
@@ -1458,6 +1674,7 @@ You will be able to see my LIVE location until my journey ends.
       _isEmergencyTriggered = false;
     });
     _showSnackBar("Trip ended successfully!");
+<<<<<<< HEAD
 
     // 🆕 Navigate to Trip Summary (Timeline + Safety Score)
     if (endedTripId.isNotEmpty && mounted) {
@@ -1468,6 +1685,8 @@ You will be able to see my LIVE location until my journey ends.
         ),
       );
     }
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   }
 
   void _showSnackBar(String message) {
@@ -1509,12 +1728,17 @@ You will be able to see my LIVE location until my journey ends.
                 circles: unsafeZones
                     .map((zone) => CircleMarker(
                           point: zone['center'],
+<<<<<<< HEAD
                           color: isDark
                               ? Colors.red.withValues(alpha: 0.2)
                               : Colors.red.withValues(alpha: 0.1),
                           borderColor: isDark
                               ? Colors.redAccent.withValues(alpha: 0.4)
                               : Colors.redAccent.withValues(alpha: 0.25),
+=======
+                          color: isDark ? Colors.red.withValues(alpha: 0.2) : Colors.red.withValues(alpha: 0.1),
+                          borderColor: isDark ? Colors.redAccent.withValues(alpha: 0.4) : Colors.redAccent.withValues(alpha: 0.25),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                           borderStrokeWidth: 1.5,
                           useRadiusInMeter: true,
                           radius: zone['radiusKm'] * 1000,
@@ -1572,8 +1796,12 @@ You will be able to see my LIVE location until my journey ends.
                               spreadRadius: 2)
                         ],
                       ),
+<<<<<<< HEAD
                       child: const Icon(Icons.my_location,
                           color: Colors.white, size: 16),
+=======
+                      child: const Icon(Icons.my_location, color: Colors.white, size: 16),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                     ),
                   ),
                   Marker(
@@ -1588,14 +1816,22 @@ You will be able to see my LIVE location until my journey ends.
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
+<<<<<<< HEAD
                               color: const Color(0xFFFFB347)
                                   .withValues(alpha: 0.4),
+=======
+                              color: const Color(0xFFFFB347).withValues(alpha: 0.4),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                               blurRadius: 12,
                               spreadRadius: 2)
                         ],
                       ),
+<<<<<<< HEAD
                       child: const Icon(Icons.flag_rounded,
                           color: Colors.white, size: 16),
+=======
+                      child: const Icon(Icons.flag_rounded, color: Colors.white, size: 16),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                     ),
                   ),
                 ],
@@ -1617,19 +1853,30 @@ You will be able to see my LIVE location until my journey ends.
                     border: Border.all(color: borderColor),
                     boxShadow: [
                       BoxShadow(
+<<<<<<< HEAD
                           color: isDark
                               ? Colors.black.withValues(alpha: 0.4)
                               : Colors.black.withValues(alpha: 0.07),
+=======
+                          color: isDark ? Colors.black.withValues(alpha: 0.4) : Colors.black.withValues(alpha: 0.07),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                           blurRadius: 20)
                     ],
                   ),
                   child: Padding(
+<<<<<<< HEAD
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     child: Row(
                       children: [
                         Icon(Icons.search_rounded,
                             color: primaryPink, size: 22),
+=======
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.search_rounded, color: primaryPink, size: 22),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         const SizedBox(width: 12),
                         Expanded(
                           child: TextField(
@@ -1649,8 +1896,12 @@ You will be able to see my LIVE location until my journey ends.
                         ),
                         if (_searchController.text.isNotEmpty)
                           IconButton(
+<<<<<<< HEAD
                             icon: Icon(Icons.clear_rounded,
                                 color: subTextColor, size: 20),
+=======
+                            icon: Icon(Icons.clear_rounded, color: subTextColor, size: 20),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             onPressed: () {
                               _searchController.clear();
                               setState(() => showSuggestions = false);
@@ -1670,9 +1921,13 @@ You will be able to see my LIVE location until my journey ends.
                       border: Border.all(color: borderColor),
                       boxShadow: [
                         BoxShadow(
+<<<<<<< HEAD
                             color: isDark
                                 ? Colors.black.withValues(alpha: 0.4)
                                 : Colors.black.withValues(alpha: 0.1),
+=======
+                            color: isDark ? Colors.black.withValues(alpha: 0.4) : Colors.black.withValues(alpha: 0.1),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             blurRadius: 15)
                       ],
                     ),
@@ -1680,15 +1935,23 @@ You will be able to see my LIVE location until my journey ends.
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
                       itemCount: searchSuggestions.length,
+<<<<<<< HEAD
                       separatorBuilder: (_, __) =>
                           Divider(height: 1, color: borderColor),
+=======
+                      separatorBuilder: (_, __) => Divider(height: 1, color: borderColor),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                       itemBuilder: (context, index) {
                         final item = searchSuggestions[index];
                         final fullName = item['display_name'] ?? '';
                         final parts = fullName.split(',');
                         final mainName = parts[0].trim();
+<<<<<<< HEAD
                         final areaName =
                             parts.length > 1 ? parts[1].trim() : '';
+=======
+                        final areaName = parts.length > 1 ? parts[1].trim() : '';
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         final category = _getCategoryFromName(fullName);
                         final emoji = _getCategoryEmoji(category);
 
@@ -1699,14 +1962,19 @@ You will be able to see my LIVE location until my journey ends.
                             decoration: BoxDecoration(
                                 color: primaryPink.withValues(alpha: 0.1),
                                 shape: BoxShape.circle),
+<<<<<<< HEAD
                             child: Text(emoji,
                                 style: const TextStyle(fontSize: 18)),
+=======
+                            child: Text(emoji, style: const TextStyle(fontSize: 18)),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                           ),
                           title: Text(mainName,
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
                                   color: textColor)),
+<<<<<<< HEAD
                           subtitle: Text(
                               areaName.isNotEmpty ? areaName : '📍 Karachi',
                               style: GoogleFonts.poppins(
@@ -1714,6 +1982,13 @@ You will be able to see my LIVE location until my journey ends.
                           trailing: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
+=======
+                          subtitle: Text(areaName.isNotEmpty ? areaName : '📍 Karachi',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 11, color: subTextColor)),
+                          trailing: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             decoration: BoxDecoration(
                                 color: primaryPink.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8)),
@@ -1737,8 +2012,12 @@ You will be able to see my LIVE location until my journey ends.
                       itemCount: _nearbyPlaces.length,
                       itemBuilder: (context, index) {
                         final place = _nearbyPlaces[index];
+<<<<<<< HEAD
                         final emoji =
                             _categoryEmojis[place['category']] ?? '📍';
+=======
+                        final emoji = _categoryEmojis[place['category']] ?? '📍';
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         return GestureDetector(
                           onTap: () {
                             setState(() {
@@ -1753,24 +2032,36 @@ You will be able to see my LIVE location until my journey ends.
                           },
                           child: Container(
                             margin: const EdgeInsets.only(right: 8),
+<<<<<<< HEAD
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 6),
+=======
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             decoration: BoxDecoration(
                               color: cardColor,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(color: borderColor),
                               boxShadow: [
                                 BoxShadow(
+<<<<<<< HEAD
                                     color: isDark
                                         ? Colors.black.withValues(alpha: 0.3)
                                         : Colors.black.withValues(alpha: 0.05),
+=======
+                                    color: isDark ? Colors.black.withValues(alpha: 0.3) : Colors.black.withValues(alpha: 0.05),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                     blurRadius: 8)
                               ],
                             ),
                             child: Row(
                               children: [
+<<<<<<< HEAD
                                 Text(emoji,
                                     style: const TextStyle(fontSize: 16)),
+=======
+                                Text(emoji, style: const TextStyle(fontSize: 16)),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                 const SizedBox(width: 6),
                                 Text(place['name'] ?? '',
                                     style: GoogleFonts.poppins(
@@ -1803,6 +2094,7 @@ You will be able to see my LIVE location until my journey ends.
                       gradient: LinearGradient(
                           colors: _isTripActive
                               ? [Colors.green, Colors.green.shade700]
+<<<<<<< HEAD
                               : [
                                   primaryPink,
                                   primaryPink.withValues(alpha: 0.7)
@@ -1813,14 +2105,25 @@ You will be able to see my LIVE location until my journey ends.
                             color: _isTripActive
                                 ? Colors.green.withValues(alpha: 0.4)
                                 : primaryPink.withValues(alpha: 0.4),
+=======
+                              : [primaryPink, primaryPink.withValues(alpha: 0.7)]),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                            color: _isTripActive ? Colors.green.withValues(alpha: 0.4) : primaryPink.withValues(alpha: 0.4),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             blurRadius: 15,
                             spreadRadius: 3)
                       ],
                     ),
                     child: Icon(
+<<<<<<< HEAD
                         _isTripActive
                             ? Icons.share_location_rounded
                             : Icons.share_rounded,
+=======
+                        _isTripActive ? Icons.share_location_rounded : Icons.share_rounded,
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         color: Colors.white,
                         size: 28),
                   ),
@@ -1845,6 +2148,7 @@ You will be able to see my LIVE location until my journey ends.
             child: Container(
               decoration: BoxDecoration(
                 color: cardColor,
+<<<<<<< HEAD
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(28)),
                 border: Border(top: BorderSide(color: borderColor, width: 0.5)),
@@ -1853,6 +2157,13 @@ You will be able to see my LIVE location until my journey ends.
                       color: isDark
                           ? Colors.black.withValues(alpha: 0.5)
                           : Colors.black.withValues(alpha: 0.08),
+=======
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                border: Border(top: BorderSide(color: borderColor, width: 0.5)),
+                boxShadow: [
+                  BoxShadow(
+                      color: isDark ? Colors.black.withValues(alpha: 0.5) : Colors.black.withValues(alpha: 0.08),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                       blurRadius: 24,
                       offset: const Offset(0, -4))
                 ],
@@ -1877,8 +2188,12 @@ You will be able to see my LIVE location until my journey ends.
                           decoration: BoxDecoration(
                               color: primaryPink.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12)),
+<<<<<<< HEAD
                           child: Text(destinationType,
                               style: const TextStyle(fontSize: 20)),
+=======
+                          child: Text(destinationType, style: const TextStyle(fontSize: 20)),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -1903,6 +2218,7 @@ You will be able to see my LIVE location until my journey ends.
                           ),
                         ),
                         Container(
+<<<<<<< HEAD
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
@@ -1917,14 +2233,25 @@ You will be able to see my LIVE location until my journey ends.
                                       : _selectedRoute == 1
                                           ? safetyB
                                           : safetyC)
+=======
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(colors: [
+                              _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC),
+                              _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC)
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                   .withValues(alpha: 0.6)
                             ]),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Row(
                             children: [
+<<<<<<< HEAD
                               const Icon(Icons.shield_rounded,
                                   color: Colors.white, size: 14),
+=======
+                              const Icon(Icons.shield_rounded, color: Colors.white, size: 14),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                               const SizedBox(width: 4),
                               Text(
                                   "${_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC}%",
@@ -1979,25 +2306,39 @@ You will be able to see my LIVE location until my journey ends.
                     ),
                     const SizedBox(height: 10),
                     Container(
+<<<<<<< HEAD
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 6),
+=======
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                       decoration: BoxDecoration(
                         color: _selectedRoute == 0
                             ? const Color(0xFFFF6B35).withValues(alpha: 0.08)
                             : _selectedRoute == 1
+<<<<<<< HEAD
                                 ? const Color(0xFF4A90FF)
                                     .withValues(alpha: 0.08)
                                 : const Color(0xFF00C896)
                                     .withValues(alpha: 0.08),
+=======
+                                ? const Color(0xFF4A90FF).withValues(alpha: 0.08)
+                                : const Color(0xFF00C896).withValues(alpha: 0.08),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                             color: _selectedRoute == 0
                                 ? const Color(0xFFFF6B35).withValues(alpha: 0.2)
                                 : _selectedRoute == 1
+<<<<<<< HEAD
                                     ? const Color(0xFF4A90FF)
                                         .withValues(alpha: 0.2)
                                     : const Color(0xFF00C896)
                                         .withValues(alpha: 0.2)),
+=======
+                                    ? const Color(0xFF4A90FF).withValues(alpha: 0.2)
+                                    : const Color(0xFF00C896).withValues(alpha: 0.2)),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                       ),
                       child: Row(
                         children: [
@@ -2011,11 +2352,15 @@ You will be able to see my LIVE location until my journey ends.
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
+<<<<<<< HEAD
                               _selectedRoute == 0
                                   ? routeADesc
                                   : _selectedRoute == 1
                                       ? routeBDesc
                                       : routeCDesc,
+=======
+                              _selectedRoute == 0 ? routeADesc : _selectedRoute == 1 ? routeBDesc : routeCDesc,
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                               style: GoogleFonts.poppins(
                                   fontSize: 11,
                                   color: textColor.withValues(alpha: 0.7)),
@@ -2024,7 +2369,11 @@ You will be able to see my LIVE location until my journey ends.
                         ],
                       ),
                     ),
+<<<<<<< HEAD
 
+=======
+                    
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                     // ─── 🆕 AI RISK PREDICTOR WIDGET ───
                     Container(
                       margin: const EdgeInsets.only(top: 8),
@@ -2032,6 +2381,7 @@ You will be able to see my LIVE location until my journey ends.
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
+<<<<<<< HEAD
                             _getSafetyColor(_selectedRoute == 0
                                     ? safetyA
                                     : _selectedRoute == 1
@@ -2043,16 +2393,25 @@ You will be able to see my LIVE location until my journey ends.
                                     : _selectedRoute == 1
                                         ? safetyB
                                         : safetyC)
+=======
+                            _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC)
+                                .withValues(alpha: 0.1),
+                            _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC)
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                 .withValues(alpha: 0.03),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
+<<<<<<< HEAD
                           color: _getSafetyColor(_selectedRoute == 0
                                   ? safetyA
                                   : _selectedRoute == 1
                                       ? safetyB
                                       : safetyC)
+=======
+                          color: _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC)
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                               .withValues(alpha: 0.2),
                         ),
                       ),
@@ -2063,11 +2422,15 @@ You will be able to see my LIVE location until my journey ends.
                             children: [
                               Icon(
                                 Icons.air_rounded,
+<<<<<<< HEAD
                                 color: _getSafetyColor(_selectedRoute == 0
                                     ? safetyA
                                     : _selectedRoute == 1
                                         ? safetyB
                                         : safetyC),
+=======
+                                color: _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -2081,6 +2444,7 @@ You will be able to see my LIVE location until my journey ends.
                               ),
                               const Spacer(),
                               Container(
+<<<<<<< HEAD
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 2),
                                 decoration: BoxDecoration(
@@ -2089,6 +2453,11 @@ You will be able to see my LIVE location until my journey ends.
                                           : _selectedRoute == 1
                                               ? safetyB
                                               : safetyC)
+=======
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC)
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                       .withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -2097,11 +2466,15 @@ You will be able to see my LIVE location until my journey ends.
                                   style: GoogleFonts.poppins(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
+<<<<<<< HEAD
                                     color: _getSafetyColor(_selectedRoute == 0
                                         ? safetyA
                                         : _selectedRoute == 1
                                             ? safetyB
                                             : safetyC),
+=======
+                                    color: _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                   ),
                                 ),
                               ),
@@ -2109,11 +2482,15 @@ You will be able to see my LIVE location until my journey ends.
                           ),
                           const SizedBox(height: 6),
                           Text(
+<<<<<<< HEAD
                             _getAISafetyMessage(_selectedRoute == 0
                                 ? safetyA
                                 : _selectedRoute == 1
                                     ? safetyB
                                     : safetyC),
+=======
+                            _getAISafetyMessage(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               color: textColor.withValues(alpha: 0.7),
@@ -2125,20 +2502,28 @@ You will be able to see my LIVE location until my journey ends.
                             children: [
                               Icon(
                                 Icons.shield_rounded,
+<<<<<<< HEAD
                                 color: _getSafetyColor(_selectedRoute == 0
                                     ? safetyA
                                     : _selectedRoute == 1
                                         ? safetyB
                                         : safetyC),
+=======
+                                color: _getSafetyColor(_selectedRoute == 0 ? safetyA : _selectedRoute == 1 ? safetyB : safetyC),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                 size: 12,
                               ),
                               const SizedBox(width: 4),
                               Text(
+<<<<<<< HEAD
                                 _getRouteDescription(_selectedRoute == 0
                                     ? routeA
                                     : _selectedRoute == 1
                                         ? routeB
                                         : routeC),
+=======
+                                _getRouteDescription(_selectedRoute == 0 ? routeA : _selectedRoute == 1 ? routeB : routeC),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                 style: GoogleFonts.poppins(
                                   fontSize: 10,
                                   color: textColor.withValues(alpha: 0.5),
@@ -2161,8 +2546,12 @@ You will be able to see my LIVE location until my journey ends.
                                 color: Colors.green.withValues(alpha: 0.2))),
                         child: Row(
                           children: [
+<<<<<<< HEAD
                             const Icon(Icons.timer_rounded,
                                 color: Colors.green, size: 14),
+=======
+                            const Icon(Icons.timer_rounded, color: Colors.green, size: 14),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
@@ -2180,8 +2569,12 @@ You will be able to see my LIVE location until my journey ends.
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
+<<<<<<< HEAD
                                           color: Colors.green
                                               .withValues(alpha: 0.4),
+=======
+                                          color: Colors.green.withValues(alpha: 0.4),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                                           blurRadius: 6)
                                     ])),
                           ],
@@ -2205,9 +2598,13 @@ You will be able to see my LIVE location until my journey ends.
                       border: Border.all(color: borderColor),
                       boxShadow: [
                         BoxShadow(
+<<<<<<< HEAD
                             color: isDark
                                 ? Colors.black.withValues(alpha: 0.5)
                                 : Colors.black.withValues(alpha: 0.1),
+=======
+                            color: isDark ? Colors.black.withValues(alpha: 0.5) : Colors.black.withValues(alpha: 0.1),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                             blurRadius: 30)
                       ]),
                   child: Column(
@@ -2255,9 +2652,13 @@ You will be able to see my LIVE location until my journey ends.
           duration: const Duration(milliseconds: 250),
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
+<<<<<<< HEAD
             color: isSelected
                 ? color.withValues(alpha: isDark ? 0.2 : 0.12)
                 : Colors.transparent,
+=======
+            color: isSelected ? color.withValues(alpha: isDark ? 0.2 : 0.12) : Colors.transparent,
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
                 color: isSelected ? color : borderColor,
@@ -2314,9 +2715,16 @@ You will be able to see my LIVE location until my journey ends.
     _monitoringTimer = null;
     _arrivalCheckTimer?.cancel();
     _arrivalCheckTimer = null;
+<<<<<<< HEAD
     _stopResponseTimer?.cancel(); // 🆕
     _stopResponseTimer = null; // 🆕
     _searchController.dispose();
     super.dispose();
   }
 }
+=======
+    _searchController.dispose();
+    super.dispose();
+  }
+}
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712

@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 import 'dart:math';
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -7,6 +10,7 @@ class TripService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   static final FirebaseAuth _auth = FirebaseAuth.instance;
 
+<<<<<<< HEAD
   // 🆕 Generate Journey OTP
   static String generateJourneyOTP() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -23,6 +27,10 @@ class TripService {
 
   // ─── START TRIP ───
   static Future<Map<String, String>> startTrip({
+=======
+  // ─── START TRIP ───
+  static Future<String> startTrip({
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     required String destination,
     required double startLat,
     required double startLng,
@@ -31,6 +39,7 @@ class TripService {
     required String routeType,
     required Map<String, dynamic> routeData,
     List<String> guardians = const [],
+<<<<<<< HEAD
     int estimatedDurationMinutes = 20, // 🆕 for Late Arrival detection
     List<Map<String, double>> plannedRoutePoints =
         const [], // 🆕 for Wrong Route detection
@@ -38,6 +47,11 @@ class TripService {
     try {
       final user = _auth.currentUser;
       final journeyOTP = generateJourneyOTP();
+=======
+  }) async {
+    try {
+      final user = _auth.currentUser;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       if (user == null) throw Exception('User not logged in');
 
       final docRef = await _firestore.collection('active_trips').add({
@@ -51,6 +65,7 @@ class TripService {
         'currentLat': startLat,
         'currentLng': startLng,
         'status': 'active',
+<<<<<<< HEAD
         // 🆕 Journey Sharing
 'journeyOTP': journeyOTP,
 'trackingEnabled': true,
@@ -75,10 +90,16 @@ class TripService {
           }
         ],
         'offRoute': false, // 🆕 flag, dashboard/timeline isko read karega
+=======
+        'guardians': guardians,
+        'routeType': routeType,
+        'routeData': routeData,
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         'startedAt': FieldValue.serverTimestamp(),
         'lastUpdated': FieldValue.serverTimestamp(),
       });
 
+<<<<<<< HEAD
 
 
 
@@ -94,6 +115,10 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
 
       print('✅ Trip started: ${docRef.id}');
       return {'tripId': docRef.id, 'journeyOTP': journeyOTP};
+=======
+      print('✅ Trip started: ${docRef.id}');
+      return docRef.id;
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     } catch (e) {
       print('❌ Start trip error: $e');
       rethrow;
@@ -101,6 +126,7 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
   }
 
   // ─── UPDATE LOCATION ───
+<<<<<<< HEAD
   static Future<void> updateLocation(
       String tripId, double lat, double lng) async {
     try {
@@ -114,6 +140,14 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
         'locationHistory': FieldValue.arrayUnion([
           {'lat': lat, 'lng': lng, 'time': Timestamp.now()}
         ]),
+=======
+  static Future<void> updateLocation(String tripId, double lat, double lng) async {
+    try {
+      await _firestore.collection('active_trips').doc(tripId).update({
+        'currentLat': lat,
+        'currentLng': lng,
+        'lastUpdated': FieldValue.serverTimestamp(),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
       });
     } catch (e) {
       print('❌ Update location error: $e');
@@ -121,6 +155,7 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
     }
   }
 
+<<<<<<< HEAD
   // 🆕 ─── ADD TIMELINE EVENT ─── (Stop detected / Route changed / etc.)
   static Future<void> addTimelineEvent(String tripId, String label) async {
     try {
@@ -165,6 +200,8 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
     }
   }
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   // ─── END TRIP ───
   static Future<void> endTrip(String tripId) async {
     try {
@@ -212,8 +249,12 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
   }
 
   // ─── REMOVE GUARDIAN ───
+<<<<<<< HEAD
   static Future<void> removeGuardian(
       String tripId, String guardianEmail) async {
+=======
+  static Future<void> removeGuardian(String tripId, String guardianEmail) async {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
     try {
       await _firestore.collection('active_trips').doc(tripId).update({
         'guardians': FieldValue.arrayRemove([guardianEmail.trim()]),
@@ -223,4 +264,8 @@ await _firestore.collection('journey_otps').doc(journeyOTP).set({
       rethrow;
     }
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712

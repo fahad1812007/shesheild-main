@@ -7,6 +7,7 @@ import 'package:sheshield/features/auth/register_screen.dart';
 import 'package:sheshield/services/fcm_service.dart';
 import 'package:sheshield/services/safety_checkin_service.dart'; // ⏱️ NEW
 import 'package:sheshield/views/safety_checkin_view.dart'; // ⏱️ NEW
+<<<<<<< HEAD
 import 'features/auth/landing_screen.dart';
 import 'features/navigation/main_wrapper.dart';
 import 'features/auth/login_screen.dart';
@@ -16,6 +17,15 @@ import 'views/track_journey_screen.dart'; // ✅ Track Journey Import
 // 🌓 Global Theme Provider jo poori app ke sary pages ko control karta hy
 final themeModeProvider =
     StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+=======
+import 'features/auth/landing_screen.dart'; 
+import 'features/navigation/main_wrapper.dart';
+import 'features/auth/login_screen.dart';
+import 'views/ai_assistant_screen.dart';
+
+// 🌓 Global Theme Provider jo poori app ke sary pages ko control karta hy
+final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   return ThemeModeNotifier();
 });
 
@@ -52,6 +62,10 @@ void main() async {
           messagingSenderId: "466898686331",
           projectId: "shesheild-695cb"));
 
+<<<<<<< HEAD
+=======
+          
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   await FCMService.initialize();
   await SafetyCheckinService.init(); // ⏱️ NEW: background check-in timer init
 
@@ -86,8 +100,12 @@ class SafiraApp extends ConsumerWidget {
         dividerColor: const Color(0xFFFFD1DC),
         hintColor: const Color(0xFFB76E79),
         textTheme: const TextTheme(
+<<<<<<< HEAD
           bodyLarge:
               TextStyle(color: Color(0xFF4A2E35), fontWeight: FontWeight.bold),
+=======
+          bodyLarge: TextStyle(color: Color(0xFF4A2E35), fontWeight: FontWeight.bold),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           bodyMedium: TextStyle(color: Color(0xFF5A2A32)),
         ),
       ),
@@ -100,8 +118,12 @@ class SafiraApp extends ConsumerWidget {
         dividerColor: const Color(0xFFFF1493).withValues(alpha: 0.15),
         hintColor: const Color(0xFF8E7077),
         textTheme: const TextTheme(
+<<<<<<< HEAD
           bodyLarge:
               TextStyle(color: Color(0xFFFFE4E1), fontWeight: FontWeight.bold),
+=======
+          bodyLarge: TextStyle(color: Color(0xFFFFE4E1), fontWeight: FontWeight.bold),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
           bodyMedium: TextStyle(color: Color(0xFFFFC0CB)),
         ),
       ),
@@ -110,16 +132,27 @@ class SafiraApp extends ConsumerWidget {
       home: LandingScreen(isUserAuthenticated: isUserAuthenticated),
 
       routes: {
+<<<<<<< HEAD
         '/landing': (context) =>
             LandingScreen(isUserAuthenticated: isUserAuthenticated),
+=======
+        '/landing': (context) => LandingScreen(isUserAuthenticated: isUserAuthenticated),
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
         '/login': (context) => const LoginScreen(),
         '/home': (context) => const MainWrapper(),
         '/ai_assistant': (context) => const AIAssistantScreen(),
         '/register': (context) => const RegisterScreen(),
         '/safety_checkin': (context) => const SafetyCheckinView(), // ⏱️ NEW
+<<<<<<< HEAD
         '/trackJourney': (context) =>
             const TrackJourneyScreen(), // ✅ ADDED - Track Journey Route
       },
     );
   }
 }
+=======
+      },
+    );
+  }
+}
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712

@@ -293,6 +293,26 @@ class _SafetyCheckinViewState extends State<SafetyCheckinView> {
     );
   }
 
+<<<<<<< HEAD
+=======
+  // Widget _buildStep(Color color, String number, String text) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(top: 6),
+  //     child: Row(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Text(number,
+  //             style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+  //         const SizedBox(width: 6),
+  //         Expanded(
+  //           child: Text(text, style: TextStyle(color: color, fontSize: 13)),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
@@ -353,4 +373,8 @@ class _SafetyCheckinViewState extends State<SafetyCheckinView> {
       ),
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712

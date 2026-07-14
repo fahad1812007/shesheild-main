@@ -41,7 +41,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _isReputationHovered = false;
   bool _isThemeHovered = false;
   bool _isAIHovered = false;
+<<<<<<< HEAD
   bool _isTrackHovered = false; // New hover state for Track Journey
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 
   String _getDynamicUserName() {
     final User? user = FirebaseAuth.instance.currentUser;
@@ -251,7 +254,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
   }
+<<<<<<< HEAD
   
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 
   // ─── REPUTATION ───
   void _processCallReputationEvaluation(
@@ -528,11 +534,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+<<<<<<< HEAD
   // ─── TRACK JOURNEY NAVIGATION ───
   void _navigateToTrackJourney() {
     Navigator.pushNamed(context, '/trackJourney');
   }
 
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
   @override
   Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
@@ -718,7 +727,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           return const SizedBox.shrink();
                         },
                       ),
+<<<<<<< HEAD
                       
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
 
                       // Register Button
                       MouseRegion(
@@ -1082,7 +1094,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: 16),
 
+<<<<<<< HEAD
               // ─── FEATURES GRID (NOW WITH 4 CARDS) ───
+=======
+              // ─── FEATURES GRID ───
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
               GridView.count(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -1422,6 +1438,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
+<<<<<<< HEAD
 
                   // 4️⃣ Track Journey (Green) - NEW CARD
                   MouseRegion(
@@ -1528,6 +1545,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
+=======
+>>>>>>> c880c04b944976e59c1a0ba30d1ff5ed14fc1712
                 ],
               ),
               const SizedBox(height: 20),
